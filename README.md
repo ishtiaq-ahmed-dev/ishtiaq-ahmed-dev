@@ -19,7 +19,25 @@ I build AI systems that hold up outside the notebook: models that are measured h
 - **Biomedical AI:** first author of **CardioFusion-SSL**, a self-supervised model that fuses ECG and heart-sound signals for cardiac screening (AUROC 0.985 under subject-disjoint validation).
 - **Production software:** client portals and automations for international clients: multi-tenant React and FastAPI portals, self-hosted n8n WhatsApp workflows, real-time voice AI backends on Azure.
 - **Agents and voice:** local-first assistants on Ollama with ChromaDB retrieval and tool use; speaker verification and anti-spoofing face recognition.
+- **Open source:** 8 pull requests merged into Hugging Face PEFT, PyTorch Lightning, TransformerLens, DeepFace and other AI libraries.
 - Studying for a **BS in Artificial Intelligence** at IMSciences, Peshawar.
+
+## Open-source contributions
+
+Fixes merged upstream into the AI and ML libraries I build with:
+
+| Project | Contribution | Merged |
+| --- | --- | --- |
+| [Hugging Face PEFT](https://github.com/huggingface/peft) | Docstring argument names synced with their signatures, closing the issue I reported | [#4210](https://github.com/huggingface/peft/pull/4210) |
+| [PyTorch Lightning](https://github.com/Lightning-AI/pytorch-lightning) | Logger examples fixed to use LitLogger's `root_dir` argument | [#22237](https://github.com/Lightning-AI/pytorch-lightning/pull/22237) |
+| [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) | Docstring arguments matched to their function signatures | [#2061](https://github.com/TransformerLensOrg/TransformerLens/pull/2061) |
+| [TorchMetrics](https://github.com/Lightning-AI/torchmetrics) | Removed parameters the functional docs listed but the functions did not take | [#3650](https://github.com/Lightning-AI/torchmetrics/pull/3650) |
+| [DeepFace](https://github.com/serengil/deepface) | Removed docstring arguments the functions do not take | [#1779](https://github.com/serengil/deepface/pull/1779) |
+| [Ludwig](https://github.com/ludwig-ai/ludwig) | Docstrings brought back in line with their signatures | [#4210](https://github.com/ludwig-ai/ludwig/pull/4210) |
+| [Sage](https://github.com/ZHangZHengEric/Sage) | Windows PowerShell install steps; UTF-8 reads in the docs checkers | [#348](https://github.com/ZHangZHengEric/Sage/pull/348) · [#350](https://github.com/ZHangZHengEric/Sage/pull/350) |
+| [Oracle Locus](https://github.com/oracle/locus) | Three proposals adopted by the maintainer and credited | [Changelog](https://github.com/oracle/locus/blob/main/CHANGELOG.md) |
+
+15 more in review at Hugging Face Transformers, Datasets and Optimum, SGLang, DSPy, LitGPT, DeepEval, Instructor, Crawl4AI and others. [All pull requests](https://github.com/search?q=author%3Aishtiaq-ahmed-dev+is%3Apr+-user%3Aishtiaq-ahmed-dev&type=pullrequests) · [Details on my portfolio](https://ishtiaqahmed-portfolio.vercel.app/open-source)
 
 ## Featured project
 

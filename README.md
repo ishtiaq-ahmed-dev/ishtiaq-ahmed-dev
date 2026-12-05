@@ -19,7 +19,7 @@ I build AI systems that hold up outside the notebook: models that are measured h
 - **Biomedical AI:** first author of **CardioFusion-SSL**, a self-supervised model that fuses ECG and heart-sound signals for cardiac screening (AUROC 0.985 under subject-disjoint validation).
 - **Production software:** client portals and automations for international clients: multi-tenant React and FastAPI portals, self-hosted n8n WhatsApp workflows, real-time voice AI backends on Azure.
 - **Agents and voice:** local-first assistants on Ollama with ChromaDB retrieval and tool use; speaker verification and anti-spoofing face recognition.
-- **Open source:** 8 pull requests merged into Hugging Face PEFT, PyTorch Lightning, TransformerLens, DeepFace and other AI libraries.
+- **Open source:** 13 pull requests merged into Hugging Face PEFT and Diffusers, PyTorch Lightning, TransformerLens, DeepEval and other AI libraries.
 - Studying for a **BS in Artificial Intelligence** at IMSciences, Peshawar.
 
 ## Open-source contributions
@@ -29,15 +29,18 @@ Fixes merged upstream into the AI and ML libraries I build with:
 | Project | Contribution | Merged |
 | --- | --- | --- |
 | [Hugging Face PEFT](https://github.com/huggingface/peft) | Docstring argument names synced with their signatures, closing the issue I reported | [#4210](https://github.com/huggingface/peft/pull/4210) |
+| [Hugging Face Diffusers](https://github.com/huggingface/diffusers) | Docstring parameters the functions do not take, fixed | [#15466](https://github.com/huggingface/diffusers/pull/15466) |
+| [DeepEval](https://github.com/confident-ai/deepeval) | Documentation examples that passed arguments the API does not accept, including PromptOptimizer | [#3790](https://github.com/confident-ai/deepeval/pull/3790) · [#3808](https://github.com/confident-ai/deepeval/pull/3808) |
 | [PyTorch Lightning](https://github.com/Lightning-AI/pytorch-lightning) | Logger examples fixed to use LitLogger's `root_dir` argument | [#22237](https://github.com/Lightning-AI/pytorch-lightning/pull/22237) |
 | [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) | Docstring arguments matched to their function signatures | [#2061](https://github.com/TransformerLensOrg/TransformerLens/pull/2061) |
 | [TorchMetrics](https://github.com/Lightning-AI/torchmetrics) | Removed parameters the functional docs listed but the functions did not take | [#3650](https://github.com/Lightning-AI/torchmetrics/pull/3650) |
 | [DeepFace](https://github.com/serengil/deepface) | Removed docstring arguments the functions do not take | [#1779](https://github.com/serengil/deepface/pull/1779) |
-| [Ludwig](https://github.com/ludwig-ai/ludwig) | Docstrings brought back in line with their signatures | [#4210](https://github.com/ludwig-ai/ludwig/pull/4210) |
+| [docTR](https://github.com/mindee/doctr) | Hugging Face Hub config and model card written as UTF-8 | [#2247](https://github.com/mindee/doctr/pull/2247) |
+| [Ludwig](https://github.com/ludwig-ai/ludwig) | Docstrings brought back in line with their signatures; model card written as UTF-8 | [#4210](https://github.com/ludwig-ai/ludwig/pull/4210) · [#4212](https://github.com/ludwig-ai/ludwig/pull/4212) |
 | [Sage](https://github.com/ZHangZHengEric/Sage) | Windows PowerShell install steps; UTF-8 reads in the docs checkers | [#348](https://github.com/ZHangZHengEric/Sage/pull/348) · [#350](https://github.com/ZHangZHengEric/Sage/pull/350) |
 | [Oracle Locus](https://github.com/oracle/locus) | Three proposals adopted by the maintainer and credited | [Changelog](https://github.com/oracle/locus/blob/main/CHANGELOG.md) |
 
-15 more in review at Hugging Face Transformers, Datasets and Optimum, SGLang, DSPy, LitGPT, DeepEval, Instructor, Crawl4AI and others. [All pull requests](https://github.com/search?q=author%3Aishtiaq-ahmed-dev+is%3Apr+-user%3Aishtiaq-ahmed-dev&type=pullrequests) · [Details on my portfolio](https://ishtiaqahmed-portfolio.vercel.app/open-source)
+14 more in review at Hugging Face Transformers, Datasets and Optimum, SGLang, DSPy, LitGPT, Instructor, Crawl4AI, Lightly and others. [All pull requests](https://github.com/search?q=author%3Aishtiaq-ahmed-dev+is%3Apr+-user%3Aishtiaq-ahmed-dev&type=pullrequests) · [Details on my portfolio](https://ishtiaqahmed-portfolio.vercel.app/open-source)
 
 ## Featured project
 
@@ -90,12 +93,12 @@ Face verification that checks the person is present, not just that the face matc
 <tr>
 <td width="50%" valign="top">
 
-### [Robust Voice Recognition](https://github.com/ishtiaq-ahmed-dev/robust-voice-recognition)
-Speaker enrolment, identification and verification on GE2E voice embeddings, with voice-activity detection, calibrated confidence, speaker-disjoint evaluation, a FastAPI service and a live dashboard.
+### [Inkling AI Tutor](https://github.com/ishtiaq-ahmed-dev/inkling-ai-tutor)
+A tutor for every subject that lives in your notebook: write or drop in a worksheet, ask out loud, and a vision model answers by voice and writes on the page: it finishes working in handwriting, circles mistakes and draws exact graphs.
 
-**Noise-robust inference with confidence-scored predictions**
+**[Try it live](https://inkling-ai-tutor.vercel.app) · Gemini, Claude, OpenAI or a local Ollama model**
 
-`Python` `FastAPI` `Speech`
+`Next.js` `TypeScript` `Multimodal AI` `Voice`
 
 </td>
 <td width="50%" valign="top">
@@ -111,7 +114,7 @@ A private, local-first personal AI assistant for Windows: wake word and on-devic
 </tr>
 </table>
 
-Also: C++ data structures and object-oriented programming practice in [DATA_STRUCTURES](https://github.com/ishtiaq-ahmed-dev/DATA_STRUCTURES) and [Cpp-Library](https://github.com/ishtiaq-ahmed-dev/Cpp-Library).
+Also: speaker verification on voice embeddings in [Robust Voice Recognition](https://github.com/ishtiaq-ahmed-dev/robust-voice-recognition), and C++ data structures and object-oriented programming practice in [DATA_STRUCTURES](https://github.com/ishtiaq-ahmed-dev/DATA_STRUCTURES) and [Cpp-Library](https://github.com/ishtiaq-ahmed-dev/Cpp-Library).
 
 ## Professional work
 

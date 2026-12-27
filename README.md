@@ -14,7 +14,13 @@
 
 <br>
 
-<p align="center"><a href="https://ishtiaqahmed-portfolio.vercel.app/work/startup-consultancy-os"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sc-os-dark.webp"><img alt="Startup Consultancy OS: 25 AI agents that run daily office work" src="assets/card-sc-os-light.webp" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/CardioFusion-SSL"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-cardiofusion-dark.webp"><img alt="CardioFusion-SSL: heart screening research, under review" src="assets/card-cardiofusion-light.webp" width="420"></picture></a><a href="https://ishtiaqahmed-portfolio.vercel.app/work/whatsapp-ai-automation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-whatsapp-dark.webp"><img alt="WhatsApp automation: answers new leads in seconds" src="assets/card-whatsapp-light.webp" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/inkling-ai-tutor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-inkling-dark.webp"><img alt="Inkling: a tutor inside your notebook" src="assets/card-inkling-light.webp" width="420"></picture></a></p>
+<p align="center"><a href="https://ishtiaqahmed-portfolio.vercel.app/work/startup-consultancy-os"><b>Startup Consultancy OS</b></a><br>25 AI agents that run daily office work, with a person approving</p>
+
+<p align="center"><a href="https://ishtiaqahmed-portfolio.vercel.app/work/whatsapp-ai-automation"><b>WhatsApp automation</b></a><br>Answers new leads in seconds, then updates the CRM and follows up</p>
+
+<p align="center"><a href="https://github.com/ishtiaq-ahmed-dev/CardioFusion-SSL"><b>CardioFusion-SSL</b></a><br>Research on heart screening from ECG and heart sounds, under review</p>
+
+<p align="center"><a href="https://github.com/ishtiaq-ahmed-dev/inkling-ai-tutor"><b>Inkling</b></a><br>An AI tutor that lives inside your notebook</p>
 
 <br>
 

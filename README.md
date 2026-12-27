@@ -1,11 +1,9 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img alt="I build AI agents that do the busywork. Ishtiaq Ahmed, AI engineer." src="assets/header-light.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img alt="I build AI agents that do the busywork. Ishtiaq Ahmed, AI engineer." src="assets/banner-light.png" width="100%">
 </picture>
 
-<br>
-
-<p align="center">LLM agents, RAG and automation, and the web apps around them.</p>
+<p align="center"><br>LLM agents, RAG and automation, and the web apps around them.</p>
 
 <p align="center">
   <a href="https://ishtiaqahmed-portfolio.vercel.app"><b>Portfolio</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;

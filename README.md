@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img alt="I build AI agents that do the busywork. Ishtiaq Ahmed, AI engineer." src="assets/banner-light.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
+  <img alt="I build AI agents that do the busywork. Ishtiaq Ahmed, AI engineer." src="assets/banner-light.webp" width="100%">
 </picture>
 
 <p align="center"><br>LLM agents, RAG and automation, and the web apps around them.</p>
@@ -14,7 +14,7 @@
 
 <br>
 
-<p align="center"><a href="https://github.com/ishtiaq-ahmed-dev/ishti-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ishti-dark.png"><img alt="ISHTI: a private AI assistant for your PC" src="assets/card-ishti-light.png" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/rocket-mission-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rocket-dark.png"><img alt="Rocket Mission Lab: AI lands a rocket, in simulation" src="assets/card-rocket-light.png" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/inkling-ai-tutor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-inkling-dark.png"><img alt="Inkling: a tutor inside your notebook" src="assets/card-inkling-light.png" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/faceguard-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-faceguard-dark.png"><img alt="FaceGuard AI: knows a real face from a photo" src="assets/card-faceguard-light.png" width="420"></picture></a></p>
+<p align="center"><a href="https://github.com/ishtiaq-ahmed-dev/ishti-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ishti-dark.webp"><img alt="ISHTI: a private AI assistant for your PC" src="assets/card-ishti-light.webp" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/rocket-mission-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rocket-dark.webp"><img alt="Rocket Mission Lab: AI lands a rocket, in simulation" src="assets/card-rocket-light.webp" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/inkling-ai-tutor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-inkling-dark.webp"><img alt="Inkling: a tutor inside your notebook" src="assets/card-inkling-light.webp" width="420"></picture></a><a href="https://github.com/ishtiaq-ahmed-dev/faceguard-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-faceguard-dark.webp"><img alt="FaceGuard AI: knows a real face from a photo" src="assets/card-faceguard-light.webp" width="420"></picture></a></p>
 
 <br>
 

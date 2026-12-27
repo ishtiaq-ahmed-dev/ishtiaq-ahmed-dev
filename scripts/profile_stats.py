@@ -48,18 +48,18 @@ def card(w, h, th, body, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
             f'aria-label="{escape(title)}" font-family="{FONT}"><title>{escape(title)}</title>'
             f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{th["border"]}"/>'
-            f'<text x="24" y="34" font-size="15" font-weight="600" fill="{th["ink"]}">{escape(title)}</text>{body}</svg>')
+            f'<text x="24" y="34" font-size="17" font-weight="600" fill="{th["ink"]}">{escape(title)}</text>{body}</svg>')
 
 
 def stats_svg(u, th):
     cc = u['contributionsCollection']
     tiles = [(cc['contributionCalendar']['totalContributions'], 'Contributions'), (cc['totalCommitContributions'], 'Commits'),
-             (u['repositories']['totalCount'], 'Public repositories'),
-             (sum(r['stargazerCount'] for r in u['repositories']['nodes']), 'Stars earned'), (u['followers']['totalCount'], 'Followers')]
-    w, h, cell = 900, 132, (900 - 48) / len(tiles)
+             (u['repositories']['totalCount'], 'Public repos'),
+             (sum(r['stargazerCount'] for r in u['repositories']['nodes']), 'Stars'), (u['followers']['totalCount'], 'Followers')]
+    w, h, cell = 640, 132, (640 - 48) / len(tiles)  # narrow with large labels, so a phone can still show it
     body = ''.join(
         f'<text x="{24 + i * cell}" y="86" font-size="30" font-weight="600" fill="{th["ink"]}">{v:,}</text>'
-        f'<text x="{24 + i * cell}" y="110" font-size="13" fill="{th["ink2"]}">{escape(label)}</text>'
+        f'<text x="{24 + i * cell}" y="112" font-size="15" fill="{th["ink2"]}">{escape(label)}</text>'
         for i, (v, label) in enumerate(tiles))
     return card(w, h, th, body, 'GitHub activity, last 12 months')
 
@@ -67,7 +67,7 @@ def stats_svg(u, th):
 def activity_svg(u, th):
     weeks = u['contributionsCollection']['contributionCalendar']['weeks']
     counts = [sum(d['contributionCount'] for d in wk['contributionDays']) for wk in weeks]
-    w, h, x0, x1, y0, y1 = 900, 230, 56, 876, 190, 56
+    w, h, x0, x1, y0, y1 = 640, 230, 56, 616, 190, 56
     top = max(4, max(counts))
     step = next(s for s in (1, 2, 5, 10, 20, 25, 50, 100, 200, 500) if top / s <= 4)
     top = step * -(-top // step)
@@ -76,20 +76,21 @@ def activity_svg(u, th):
     for v in range(0, top + 1, step):
         y = y0 - (y0 - y1) * v / top
         body.append(f'<line x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{th["grid"] if v else th["border"]}"/>'
-                    f'<text x="{x0 - 10}" y="{y + 4:.1f}" font-size="11" text-anchor="end" fill="{th["muted"]}">{v}</text>')
+                    f'<text x="{x0 - 10}" y="{y + 4:.1f}" font-size="14" text-anchor="end" fill="{th["muted"]}">{v}</text>')
     seen = None
     for i, (wk, c) in enumerate(zip(weeks, counts)):
         x = x0 + i * bw
         if c:
             bh = max(2.0, (y0 - y1) * c / top)
-            body.append(f'<rect x="{x + 1.5:.1f}" y="{y0 - bh:.1f}" width="{bw - 3:.1f}" height="{bh:.1f}" rx="2" fill="{th["bar"]}">'
+            body.append(f'<rect x="{x + 1.5:.1f}" y="{y0 - bh:.1f}" width="{bw - 2:.1f}" height="{bh:.1f}" rx="2" fill="{th["bar"]}">'
                         f'<title>Week of {wk["firstDay"]}: {c} contributions</title></rect>')
         month = datetime.date.fromisoformat(wk['firstDay']).strftime('%b')
-        if month != seen and i < len(weeks) - 2:
+        last = i + 2 < len(weeks) and datetime.date.fromisoformat(weeks[i + 2]['firstDay']).strftime('%b')
+        if month != seen and month == last:  # a month cut short at either end has no room for its label
             seen = month
-            body.append(f'<text x="{x + 1.5:.1f}" y="{y0 + 20}" font-size="11" fill="{th["muted"]}">{month}</text>')
+            body.append(f'<text x="{x + 1.5:.1f}" y="{y0 + 20}" font-size="14" fill="{th["muted"]}">{month}</text>')
     total = sum(counts)
-    body.append(f'<text x="{w - 24}" y="34" font-size="13" text-anchor="end" fill="{th["ink2"]}">{total:,} contributions, by week</text>')
+    body.append(f'<text x="{w - 24}" y="34" font-size="15" text-anchor="end" fill="{th["ink2"]}">{total:,} contributions, by week</text>')
     return card(w, h, th, ''.join(body), 'Activity')
 
 
@@ -97,6 +98,8 @@ def languages_svg(u, th):
     sizes = {}
     for repo in u['repositories']['nodes']:
         for e in repo['languages']['edges']:
+            if e['node']['name'] == 'PLpgSQL':  # database dumps, not code
+                continue
             sizes[e['node']['name']] = sizes.get(e['node']['name'], 0) + e['size']
     ranked = sorted(sizes.items(), key=lambda kv: -kv[1])
     top, rest = ranked[:5], sum(v for _, v in ranked[5:])
@@ -105,18 +108,17 @@ def languages_svg(u, th):
     # colour follows the language, not its rank: languages keep their slot as the ranking changes
     order = ['Python', 'C++', 'HTML', 'JavaScript', 'TypeScript', 'CSS']
     colour = lambda name: th['other'] if name == 'Other' else th['langs'][order.index(name)] if name in order else th['other']
-    w, h, x0, x1 = 900, 128, 24, 876
+    w, h, x0, x1 = 640, 142, 24, 616
     body, x = [], x0
     for name, v in parts:
         seg = (x1 - x0) * v / total
         body.append(f'<rect x="{x:.1f}" y="52" width="{max(seg - 2, 1):.1f}" height="12" rx="3" fill="{colour(name)}"/>')
         x += seg
-    lx = x0
-    for name, v in parts:
+    for i, (name, v) in enumerate(parts):  # three to a row
+        lx, ly = x0 + (i % 3) * 200, 95 + (i // 3) * 26
         label = f'{name} {100 * v / total:.1f}%'
-        body.append(f'<rect x="{lx}" y="86" width="10" height="10" rx="2" fill="{colour(name)}"/>'
-                    f'<text x="{lx + 16}" y="95" font-size="13" fill="{th["ink2"]}">{escape(label)}</text>')
-        lx += 22 + 7.2 * len(label)
+        body.append(f'<rect x="{lx}" y="{ly - 9}" width="10" height="10" rx="2" fill="{colour(name)}"/>'
+                    f'<text x="{lx + 16}" y="{ly}" font-size="15" fill="{th["ink2"]}">{escape(label)}</text>')
     return card(w, h, th, ''.join(body), 'Languages in public repositories')
 
 
